@@ -1,0 +1,14 @@
+# Raw Amazon Reviews 2023 downloads and large intermediates (regenerate with 01_EDA.ipynb)
+*.jsonl.gz
+beauty_reviews.pkl
+household_sample.pkl
+
+# Word2Vec model saved by 03 (downstream notebooks only need beauty_review_vectors.npy)
+beauty_word2vec.model*
+
+# Environments and editor files
+.venv/
+venv/
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
