@@ -1,6 +1,6 @@
 # Using ML to Improve Product Quality According to Customer Needs
 
-DATA 144 final project. We analyze Amazon beauty-product reviews to find recurring customer complaints and the product traits customers value, so that beauty brands, retailers and product teams can decide which issues to fix first. Star ratings alone don't say *why* a customer was unhappy; the review text does.
+DATA 144 final project where we analyze Amazon beauty-product reviews to find recurring customer complaints and the product traits customers value, so that beauty brands, retailers and product teams can decide which issues to fix first. Star ratings alone don't say *why* a customer was unhappy; the review text does.
 
 **Data:** [Amazon Reviews 2023](https://amazon-reviews-2023.github.io/), *All Beauty* category (701,528 reviews of 112,590 products).
 
@@ -14,6 +14,8 @@ Run the notebooks in order. Each one reads the previous notebook's output from t
 | `02_Preprocessing.ipynb` | Removes duplicates and empty reviews, strips HTML / video / product-link markup, joins product metadata, adds star-based sentiment labels | `beauty_reviews.pkl`, `beauty_meta.pkl` | `beauty_clean.pkl` |
 | `03_RepresentationLearning.ipynb` | Trains Word2Vec (skip-gram, 100 dimensions) on the review text and averages word vectors into one vector per review | `beauty_clean.pkl` | `beauty_review_vectors.npy` |
 | `04_Clustering.ipynb` | k-means on the review vectors (K chosen with silhouette, elbow and manual reading), theme labels, PCA/UMAP plots | `beauty_clean.pkl`, `beauty_review_vectors.npy` | `cluster_labels.csv`, `figures/` |
+| `05_Sentiment.ipynb` | Predicts sentiment from review text (VADER, Word2Vec + logistic regression, TF-IDF + logistic regression), evaluates against star ratings, compares sentiment across clusters, finds hidden complaints (4–5★ reviews with negative text) | `beauty_clean.pkl`, `beauty_review_vectors.npy`, `cluster_labels.csv` | `sentiment_predictions.csv`, `figures/` |
+| `06_Complaints.ipynb` | NMF topic modeling of complaint reviews → ranked complaint categories; skin-reaction keyword check; product types from titles; praise themes from 5★ reviews | `beauty_clean.pkl`, `sentiment_predictions.csv`, `cluster_labels.csv` | `complaint_topics.csv`, `complaint_ranking.csv`, `figures/` |
 
 ## Setup
 
@@ -47,6 +49,7 @@ df = df.join(clusters.set_index("clean_index")[["cluster_id", "theme_label"]])
 - `clean_index`: the index of `beauty_clean.pkl` (row label of the de-duplicated review table). Use it to join any per-review result back to the cleaned data.
 - `row_position`: the row number in `beauty_review_vectors.npy` (and the position in `beauty_clean.pkl`).
 - `cluster_id = -1` marks reviews with no word in the Word2Vec vocabulary (no usable vector); leave them out when comparing clusters.
+- `sentiment_predictions.csv` (one row per review) and `complaint_topics.csv` (one row per complaint review) are also keyed by `clean_index`. The sentiment probabilities are out-of-fold: each review was scored by a model that did not see it during training.
 
 **Main columns in `beauty_clean.pkl`**
 
