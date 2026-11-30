@@ -1,0 +1,13 @@
+complaint_category,reviews,pct_1_star,mean_stars,mean_helpful_votes,total_helpful_votes,pct_hidden,pct_of_complaints,priority_score
+Mixed / general,53716,62.739,1.574,1.162,62425,7.469,36.011,22.593
+Not worth the money,13387,83.447,1.209,0.926,12397,1.599,8.975,7.489
+Not as described / pictured,13493,61.906,1.503,0.944,12735,4.788,9.046,5.6
+Hair quality / results,11054,64.393,1.514,0.882,9755,5.889,7.411,4.772
+Poor quality / cheap materials,9909,69.886,1.399,0.735,7281,3.643,6.643,4.643
+Durability,10189,67.514,1.456,0.759,7731,4.966,6.831,4.612
+Doesn't work,7928,75.101,1.328,0.676,5356,2.989,5.315,3.992
+Size and fit,7454,60.773,1.515,0.828,6173,4.816,4.997,3.037
+Smell,7379,61.336,1.566,0.982,7245,6.735,4.947,3.034
+Doesn't stay on / stick,5756,67.408,1.427,0.612,3521,3.839,3.859,2.601
+Arrived broken or damaged,3961,74.956,1.373,0.782,3097,4.746,2.655,1.99
+Hard to use or apply,4939,58.676,1.547,0.657,3243,5.183,3.311,1.943
