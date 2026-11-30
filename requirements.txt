@@ -1,0 +1,10 @@
+# Tested with Python 3.13
+# pandas 3 is required: the .pkl files are written with pandas 3 and cannot be read by pandas 2.x
+pandas>=3,<4
+numpy>=2
+scikit-learn>=1.6
+matplotlib>=3.8
+gensim>=4.4
+nltk>=3.8
+umap-learn>=0.5
+jupyter
