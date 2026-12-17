@@ -16,6 +16,8 @@ Run the notebooks in order. Each one reads the previous notebook's output from t
 | `04_Clustering.ipynb` | k-means on the review vectors (K chosen with silhouette, elbow and manual reading), theme labels, PCA/UMAP plots | `beauty_clean.pkl`, `beauty_review_vectors.npy` | `cluster_labels.csv`, `figures/` |
 | `05_Sentiment.ipynb` | Predicts sentiment from review text (VADER, Word2Vec + logistic regression, TF-IDF + logistic regression), evaluates against star ratings, compares sentiment across clusters, finds hidden complaints (4–5★ reviews with negative text) | `beauty_clean.pkl`, `beauty_review_vectors.npy`, `cluster_labels.csv` | `sentiment_predictions.csv`, `figures/` |
 | `06_Complaints.ipynb` | NMF topic modeling of complaint reviews → ranked complaint categories; skin-reaction keyword check; product types from titles; praise themes from 5★ reviews | `beauty_clean.pkl`, `sentiment_predictions.csv`, `cluster_labels.csv` | `complaint_topics.csv`, `complaint_ranking.csv`, `figures/` |
+| `07_LeakageAndModelComparison.ipynb` | Tests whether rating-only titles inflate sentiment scores, compares six model configurations, and checks which high-rated reviews are flagged as negative | `beauty_clean.pkl` | `07_model_comparison.csv`, `07_test_predictions.csv`, `figures/` |
+| `08_BusinessDeepDive.ipynb` | Examines customer complaints across time, price ranges, and purchase verification status, analyzes helpful votes, and performs chi-square tests | `beauty_clean.pkl`, `beauty_meta.pkl`, `sentiment_predictions.csv`, `complaint_topics.csv` | `08_price_complaints.csv`, `08_price_summary.csv`, `08_statistical_tests.csv`, `figures/` |
 
 ## Setup
 
